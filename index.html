@@ -12,6 +12,6 @@ const d=await new Blob(B).arrayBuffer(),x=await crypto.subtle.decrypt({name:'AES
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('m'),b=document.getElementById('b');b.disabled=true;m.textContent='Entrando…';
 try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('c').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
 llave=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:Uint8Array.from(atob('+Rp0LDYzCqid76MdWz3ssw=='),q=>q.charCodeAt(0))},k,{name:'AES-GCM',length:256},false,['decrypt']);
-const h=await(await fetch(await abrir('app','text/html'))).text();await Promise.all(["portada.jpg","v4h.jpg","v4.jpg","v2.jpg","v1.jpg"].map(n=>abrir(n,'image/jpeg')));document.open();document.write(h);document.close()}
+const h=await(await fetch(await abrir('app','text/html'))).text();await Promise.all(JSON.parse(h.match(/<!--fotos (.*?)-->/)[1]).map(n=>abrir(n,'image/jpeg')));document.open();document.write(h);document.close()}
 catch(x){m.textContent=x.name==='OperationError'?'Esa clave no es. Probá de nuevo.':'No se pudo cargar. Revisá internet y probá de nuevo.';b.disabled=false}}
 </script></body></html>
