@@ -7,11 +7,11 @@ input,button{font:inherit;width:100%;min-height:50px;border-radius:12px;border:2
 :focus-visible{outline:3px solid #fff;outline-offset:2px}p{min-height:1.5em;margin:12px 0 0;font-weight:700}</style></head><body>
 <form id="f"><h1>Entrá con la clave</h1><label for="c">Clave</label><input id="c" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus><button id="b">Entrar</button><p id="m" role="status"></p></form>
 <script>
-var F={},llave,abrir=async(n,tipo,avance)=>{const r=await fetch(n+'.bin');if(!r.ok)throw Error('red');const T=+r.headers.get('content-length'),R=r.body.getReader(),B=[];let s=0;for(;;){const{done,value}=await R.read();if(done)break;B.push(value);s+=value.length;if(avance&&T)avance(Math.min(99,Math.round(100*s/T)))}
+var F={},llave,abrir=async(n,tipo,avance)=>{const r=await fetch(n+'.bin',{cache:'no-cache'});if(!r.ok)throw Error('red');const T=+r.headers.get('content-length'),R=r.body.getReader(),B=[];let s=0;for(;;){const{done,value}=await R.read();if(done)break;B.push(value);s+=value.length;if(avance&&T)avance(Math.min(99,Math.round(100*s/T)))}
 const d=await new Blob(B).arrayBuffer(),x=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(d,0,12)},llave,new Uint8Array(d,12));return F[n]=URL.createObjectURL(new Blob([x],{type:tipo}))};
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('m'),b=document.getElementById('b');b.disabled=true;m.textContent='Entrando…';
 try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('c').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
 llave=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:Uint8Array.from(atob('+Rp0LDYzCqid76MdWz3ssw=='),q=>q.charCodeAt(0))},k,{name:'AES-GCM',length:256},false,['decrypt']);
-const h=await(await fetch(await abrir('app','text/html'))).text();await Promise.all(['portada.jpg','v1.jpg','v2.jpg','v3.jpg','v3h.jpg'].map(n=>abrir(n,'image/jpeg')));document.open();document.write(h);document.close()}
+const h=await(await fetch(await abrir('app','text/html'))).text();await Promise.all(["portada.jpg","v4h.jpg","v4.jpg","v2.jpg","v1.jpg"].map(n=>abrir(n,'image/jpeg')));document.open();document.write(h);document.close()}
 catch(x){m.textContent=x.name==='OperationError'?'Esa clave no es. Probá de nuevo.':'No se pudo cargar. Revisá internet y probá de nuevo.';b.disabled=false}}
 </script></body></html>
